@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{ event.title }}{% endblock %}
+{% block body %}
+<div class="panel">
+  <p class="when">{{ event.starts }} · {{ event.venue }}</p>
+  <h1>{{ event.title }}</h1>
+  <p>₹{{ event.price }} · {{ event.seats_left }} seats left</p>
+  {% if errors.form %}<p class="alert" role="alert">{{ errors.form }}</p>{% endif %}
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Full name<input name="name" value="{{ form.name }}" required maxlength="60" autocomplete="name"></label>
+    {% if errors.name %}<small>{{ errors.name }}</small>{% endif %}
+    <label>Email<input name="email" type="email" value="{{ form.email }}" required maxlength="120" autocomplete="email"></label>
+    {% if errors.email %}<small>{{ errors.email }}</small>{% endif %}
+    <label>Mobile number<input name="phone" value="{{ form.phone }}" required inputmode="numeric" pattern="[6-9][0-9]{9}" autocomplete="tel-national"></label>
+    {% if errors.phone %}<small>{{ errors.phone }}</small>{% endif %}
+    <button class="btn">Continue to payment</button>
+  </form>
+</div>
+{% endblock %}

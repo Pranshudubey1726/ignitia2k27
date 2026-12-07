@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Admin login{% endblock %}
+{% block body %}
+<div class="panel">
+  <h1>Organiser login</h1>
+  {% if not enabled %}<p class="alert">Admin is disabled. Set the ADMIN_PASSWORD environment variable.</p>{% endif %}
+  {% if error %}<p class="alert" role="alert">{{ error }}</p>{% endif %}
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Password<input name="password" type="password" required></label>
+    <button class="btn">Log in</button>
+  </form>
+</div>
+{% endblock %}

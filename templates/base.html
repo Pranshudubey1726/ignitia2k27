@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b12">
+  <meta name="description" content="IGNITIA 2K27 — a campus technology festival for builders, creators and future-shapers.">
+  <title>{% block title %}IGNITIA 2K27{% endblock %} · The Future Is Built Here</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <header class="top">
+    <a class="brand" href="{{ url_for('home') }}" aria-label="IGNITIA 2K27 home">
+      <span class="brand-mark">I<span>✳</span></span>
+      <span class="brand-copy">IGNITIA <small>2K27 / TECHNOLOGY FEST</small></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="{{ url_for('home') }}#experiences">Experiences</a>
+      <a href="{{ url_for('home') }}#about">About</a>
+      <a href="{{ url_for('home') }}#faq">FAQ</a>
+      <a href="{{ url_for('find') }}">My ticket</a>
+      <a class="nav-admin" href="{{ url_for('admin') }}">Organiser ↗</a>
+    </nav>
+  </header>
+  <main>{% block body %}{% endblock %}</main>
+  <footer class="site-footer">
+    <div class="footer-top">
+      <a class="footer-brand" href="{{ url_for('home') }}">IGNITIA<span>2K27</span></a>
+      <p>Curiosity is the spark. Creation is the impact.</p>
+      <a class="back-top" href="#top">BACK TO TOP ↑</a>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2027 IGNITIA · EVENT EXPERIENCE</span>
+      <span>DEMO PORTAL · DUMMY PAYMENTS ONLY · NO REAL MONEY COLLECTED</span>
+    </div>
+  </footer>
+</body>
+</html>

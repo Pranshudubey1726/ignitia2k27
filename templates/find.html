@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}My ticket{% endblock %}
+{% block body %}
+<div class="panel">
+  <h1>Find my ticket</h1>
+  {% if error %}<p class="alert" role="alert">{{ error }}</p>{% endif %}
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Ticket code<input name="code" required placeholder="IGN-XXXXXXXXXX"></label>
+    <label>Email<input name="email" type="email" required></label>
+    <button class="btn">Show ticket</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Payment{% endblock %}
+{% block body %}
+<div class="panel">
+  <p class="badge">DemoPay · test mode</p>
+  <h1>Pay ₹{{ order.amount }}</h1>
+  <p>{{ order.title }} for {{ order.name }}</p>
+  {% if error %}<p class="alert" role="alert">{{ error }}</p>{% endif %}
+  <div class="hint">
+    Card success <code>4111 1111 1111 1111</code><br>Card decline <code>4000 0000 0000 0002</code><br>
+    UPI success <code>success@demopay</code><br>UPI decline <code>fail@demopay</code>
+  </div>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="method" value="card">
+    <label>Test card number<input name="card" inputmode="numeric" required autocomplete="off"></label>
+    <button class="btn">Pay by card</button>
+  </form>
+  <p class="or">or</p>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="method" value="upi">
+    <label>Test UPI ID<input name="upi" required autocomplete="off"></label>
+    <button class="btn">Pay by UPI</button>
+  </form>
+  <form method="post" action="{{ url_for('cancel', token=order.token) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button class="link">Cancel order</button>
+  </form>
+</div>
+{% endblock %}

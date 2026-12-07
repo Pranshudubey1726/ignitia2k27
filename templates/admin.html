@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block body %}
+<h1>Organiser dashboard</h1>
+<div class="grid stats">
+  <div class="card">Tickets sold<strong>{{ stats.sold }}</strong></div>
+  <div class="card">Demo revenue<strong>₹{{ stats.revenue }}</strong></div>
+  <div class="card">Checked in<strong>{{ stats.checked_in }}</strong></div>
+</div>
+{% for message in get_flashed_messages() %}<p class="alert">{{ message }}</p>{% endfor %}
+<form method="post" action="{{ url_for('checkin') }}" class="inline">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <input name="code" required placeholder="Ticket code" aria-label="Ticket code">
+  <button class="btn">Check in</button>
+</form>
+<div class="table"><table>
+  <tr><th>Name</th><th>Email</th><th>Event</th><th>Amount</th><th>Status</th><th>Ticket</th><th>Entry</th></tr>
+  {% for o in orders %}
+  <tr><td>{{ o.name }}</td><td>{{ o.email }}</td><td>{{ o.title }}</td><td>₹{{ o.amount }}</td><td>{{ o.status }}</td><td>{{ o.ticket_code or '-' }}</td><td>{{ 'Yes' if o.checked_in else '-' }}</td></tr>
+  {% else %}<tr><td colspan="7">No orders yet.</td></tr>{% endfor %}
+</table></div>
+<form method="post" action="{{ url_for('logout') }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="link">Log out</button>
+</form>
+{% endblock %}

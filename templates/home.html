@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}The Future Is Built Here{% endblock %}
+{% block body %}
+<div id="top"></div>
+<section class="hero hero-festival">
+  <div class="hero-copy">
+    <div class="eyebrow"><span class="live-dot"></span> THE CAMPUS. THE COMMUNITY. THE NEXT FRONTIER.</div>
+    <p class="hero-kicker">WELCOME TO THE NEXT WAVE</p>
+    <h1>THE FUTURE<br>IS <span class="gradient-text">BUILT HERE.</span></h1>
+    <p class="hero-intro">A meeting ground for bold ideas, relentless curiosity and people who turn “what if” into “what’s next”. Step into IGNITIA 2K27.</p>
+    <div class="hero-actions">
+      <a class="hero-cta" href="#experiences">EXPLORE EXPERIENCES <span>↘</span></a>
+      <a class="hero-link" href="#about">DISCOVER IGNITIA <span>↗</span></a>
+    </div>
+    <div class="hero-note"><span class="note-line"></span> THINK BIGGER · BUILD TOGETHER · GO BEYOND</div>
+  </div>
+  <div class="hero-art" aria-label="Abstract futuristic IGNITIA artwork">
+    <div class="art-grid"></div><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit orbit-c"></div>
+    <div class="hero-sun"><span class="sun-top">IGNITIA</span><strong>27</strong><span class="sun-bottom">IDEAS IN MOTION</span></div>
+    <span class="float-tag tag-top">// CREATE THE UNEXPECTED</span>
+    <span class="float-tag tag-bottom">EST. 2K27 — NEXT GEN THINKING</span>
+    <span class="spark spark-a">✳</span><span class="spark spark-b">✦</span>
+  </div>
+  <div class="hero-index"><span>01</span><span class="index-rule"></span><span>IGNITIA / 2K27</span></div>
+</section>
+
+<section class="intro-band" id="about">
+  <div class="intro-label">01 / THE WHY</div>
+  <div class="intro-copy"><p class="eyebrow">MORE THAN A FESTIVAL</p><h2>Where curiosity<br>meets <span class="gradient-text">possibility.</span></h2></div>
+  <p class="intro-description">IGNITIA is imagined as a space to experiment, compete, collaborate and discover. Bring your questions, your team and your wildest first draft. The next chapter starts when you do.</p>
+</section>
+
+<section class="event-section" id="experiences">
+  <div class="section-head">
+    <div><div class="eyebrow">02 / FIND YOUR ARENA</div><h2>Choose your <span class="gradient-text">experience.</span></h2></div>
+    <div class="section-side">COMPETE · LEARN · CREATE<br><span>YOUR NEXT BIG MOVE STARTS HERE</span></div>
+  </div>
+  <div class="experience-ribbon"><span>01 — LIVE EXPERIENCES</span><span>SCROLL TO EXPLORE ↓</span></div>
+  <div class="grid event-grid">
+    {% for e in events %}
+    <article class="card event-card">
+      <div class="card-topline"><span class="event-number">0{{ loop.index }}</span><span class="event-status"><i></i> {% if e.seats_left > 0 %}REGISTRATION OPEN{% else %}SOLD OUT{% endif %}</span></div>
+      <p class="when">{{ e.starts }} <span>·</span> {{ e.venue }}</p>
+      <h3>{{ e.title }}</h3>
+      <p class="event-summary">{{ e.summary }}</p>
+      <div class="event-meta"><div><small>ENTRY PASS</small><strong>₹{{ e.price }}</strong></div><div class="seats"><small>SPOTS LEFT</small><strong>{{ e.seats_left }}</strong></div></div>
+      {% if e.seats_left > 0 %}<a class="btn event-btn" href="{{ url_for('register', slug=e.slug) }}">Register for experience <span>↗</span></a>
+      {% else %}<span class="btn off event-btn">Registration closed</span>{% endif %}
+      <div class="card-glow"></div>
+    </article>
+    {% else %}
+    <div class="empty-state"><span>✳</span><h3>The line-up is taking shape.</h3><p>Experiences will appear here as they are announced.</p></div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="manifesto-section">
+  <div class="manifesto-art"><div class="manifesto-ring"></div><span>NO<br>SMALL<br>THINKING.</span><b>✳</b></div>
+  <div class="manifesto-copy"><div class="eyebrow">03 / THE IGNITIA MINDSET</div><h2>Don't just<br>watch what's next.<br><span class="gradient-text">Make it.</span></h2><p>Ideas become real when curious people get in the same room. Find collaborators, test your limits and leave with something you didn't arrive with.</p><a class="text-arrow" href="#experiences">FIND YOUR EXPERIENCE <span>↗</span></a></div>
+</section>
+
+<section class="tracks-section">
+  <div class="section-head"><div><div class="eyebrow">04 / AREAS TO EXPLORE</div><h2>Many minds.<br><span class="gradient-text">Infinite directions.</span></h2></div><p class="section-side">THEMES TO INSPIRE<br><span>OFFICIAL LINE-UP SUBJECT TO ANNOUNCEMENT</span></p></div>
+  <div class="track-grid">
+    <article class="track-card track-cyan"><span>01 / INTELLIGENCE</span><b>✳</b><h3>Artificial<br>Intelligence</h3><p>Explore the edge of what machines and minds can create together.</p></article>
+    <article class="track-card track-violet"><span>02 / ENGINEERING</span><b>⌘</b><h3>Build &<br>Engineering</h3><p>Prototype, break things, solve problems and build what matters.</p></article>
+    <article class="track-card track-orange"><span>03 / CREATIVITY</span><b>✧</b><h3>Design &<br>Experience</h3><p>Turn complex challenges into experiences people love.</p></article>
+    <article class="track-card track-pink"><span>04 / DISCOVERY</span><b>↗</b><h3>Future<br>Frontiers</h3><p>Question conventions and explore ideas beyond the obvious.</p></article>
+  </div>
+</section>
+
+<section class="faq-section" id="faq">
+  <div><div class="eyebrow">05 / GOOD TO KNOW</div><h2>Questions?<br><span class="gradient-text">We've got you.</span></h2><p class="faq-lead">A few quick answers before you step in.</p></div>
+  <div class="faq-list">
+    <details><summary>What is IGNITIA 2K27?<span>+</span></summary><p>IGNITIA 2K27 is a technology-festival concept bringing together competitions, workshops and creative experiences. The official event details will be published by the organisers.</p></details>
+    <details><summary>How do I register for an experience?<span>+</span></summary><p>Choose an available experience above, enter your details and continue to the simulated checkout. A ticket is issued only after the demo payment succeeds.</p></details>
+    <details><summary>Are payments real?<span>+</span></summary><p>No. This portal uses a dummy payment gateway for demonstration. Do not enter real card, UPI or banking details. No real money is collected.</p></details>
+    <details><summary>How can I find my ticket later?<span>+</span></summary><p>Use the My ticket link in the navigation and enter the ticket code and email address used during registration.</p></details>
+  </div>
+</section>
+<section class="final-cta"><p class="eyebrow">YOUR NEXT CHAPTER STARTS NOW</p><h2>READY TO MAKE<br><span class="gradient-text">SOMETHING MATTER?</span></h2><a class="hero-cta" href="#experiences">EXPLORE EXPERIENCES <span>↗</span></a><div class="cta-orbit"></div></section>
+{% endblock %}

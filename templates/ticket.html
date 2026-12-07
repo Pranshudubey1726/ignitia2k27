@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Your ticket{% endblock %}
+{% block body %}
+<div class="panel ticket">
+  <p class="badge ok">Demo payment successful</p>
+  <h1>{{ order.title }}</h1>
+  <p>{{ order.starts }} · {{ order.venue }}</p>
+  <div class="qr">{{ qr|safe }}</div>
+  <p class="code">{{ order.ticket_code }}</p>
+  <p>{{ order.name }} · ₹{{ order.amount }} via {{ order.method }}</p>
+  <p class="muted">Save the code. With your email, it reopens this ticket.</p>
+  <button class="btn" onclick="window.print()">Print or save as PDF</button>
+</div>
+{% endblock %}
